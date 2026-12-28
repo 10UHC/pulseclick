@@ -24,6 +24,7 @@ STOP_HOVER = "#ff7883"
 GOOD = "#3ddc97"
 FONT = "Segoe UI"
 
+ICON_PATH = Path(__file__).resolve().parent.parent / "assets" / "icon.ico"
 CONFIG_PATH = Path(os.environ.get("APPDATA", Path.home())) / "PulseClick" / "settings.json"
 
 
@@ -119,6 +120,8 @@ class App:
         self._was_running = False
 
         root.title("PulseClick")
+        if ICON_PATH.exists():
+            root.iconbitmap(default=str(ICON_PATH))
         root.configure(bg=BG)
         root.resizable(False, False)
         self._build()
